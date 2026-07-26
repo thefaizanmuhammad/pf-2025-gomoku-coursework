@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Gomoku, originally developed in C++ and recreated as a playable browser game using HTML, CSS, and JavaScript."
+  >
+
+  <title>Gomoku | Faizan Muhammad</title>
+
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a
+        class="brand"
+        href="#game"
+        aria-label="Gomoku project home"
+      >
+        <strong>Gomoku</strong>
+        <span>C++ Coursework Project · 2025</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="active" href="#game">Game</a>
+        <a href="#about">About</a>
+        <a href="#how-to-play">How to Play</a>
+        <a href="#repository">Repository</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section
+      id="game"
+      class="game-layout"
+      aria-labelledby="game-title"
+    >
+      <h1 id="game-title" class="sr-only">
+        Play Gomoku
+      </h1>
+
+      <aside class="sidebar">
+        <section
+          class="panel setup-panel"
+          aria-labelledby="setup-title"
+        >
+          <h2 id="setup-title">Game Setup</h2>
+
+          <form id="setup-form" novalidate>
+            <fieldset>
+              <legend>Game mode</legend>
+
+              <div class="choice-row">
+                <label class="radio-option">
+                  <input
+                    type="radio"
+                    name="mode"
+                    value="pvc"
+                    checked
+                  >
+
+                  <span>Vs Computer</span>
+                </label>
+
+                <label class="radio-option">
+                  <input
+                    type="radio"
+                    name="mode"
+                    value="pvp"
+                  >
+
+                  <span>Two Players</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field-group">
+              <label for="rows">Board rows</label>
+
+              <input
+                id="rows"
+                name="rows"
+                type="number"
+                min="5"
+                max="20"
+                value="15"
+                inputmode="numeric"
+                required
+              >
+            </div>
+
+            <div class="field-group">
+              <label for="cols">Board columns</label>
+
+              <input
+                id="cols"
+                name="cols"
+                type="number"
+                min="5"
+                max="20"
+                value="15"
+                inputmode="numeric"
+                required
+              >
+            </div>
+
+            <div class="field-group">
+              <label for="win-count">Winning count</label>
+
+              <input
+                id="win-count"
+                name="winCount"
+                type="number"
+                min="3"
+                max="20"
+                value="5"
+                inputmode="numeric"
+                required
+              >
+            </div>
+
+            <div class="player-fields">
+              <div class="player-form-card">
+                <div class="player-form-heading">
+                  <span
+                    class="mini-piece player-one-mini"
+                    aria-hidden="true"
+                  >
+                    X
+                  </span>
+
+                  <strong>Player 1</strong>
+                </div>
+
+                <label for="player-one-name">
+                  Player 1 name
+                </label>
+
+                <input
+                  id="player-one-name"
+                  name="playerOneName"
+                  type="text"
+                  maxlength="30"
+                  value="Player 1"
+                  autocomplete="off"
+                  required
+                >
+
+                <label for="player-one-symbol">
+                  Player 1 symbol
+                </label>
+
+                <input
+                  id="player-one-symbol"
+                  name="playerOneSymbol"
+                  class="symbol-input"
+                  type="text"
+                  maxlength="1"
+                  value="X"
+                  autocomplete="off"
+                  required
+                >
+              </div>
+
+              <div class="player-form-card">
+                <div class="player-form-heading">
+                  <span
+                    class="mini-piece player-two-mini"
+                    aria-hidden="true"
+                  >
+                    O
+                  </span>
+
+                  <strong id="player-two-label">
+                    Computer player
+                  </strong>
+                </div>
+
+                <label for="player-two-name">
+                  Player 2 name
+                </label>
+
+                <input
+                  id="player-two-name"
+                  name="playerTwoName"
+                  type="text"
+                  maxlength="30"
+                  value="Computer"
+                  autocomplete="off"
+                  required
+                >
+
+                <label for="player-two-symbol">
+                  Player 2 symbol
+                </label>
+
+                <input
+                  id="player-two-symbol"
+                  name="playerTwoSymbol"
+                  class="symbol-input"
+                  type="text"
+                  maxlength="1"
+                  value="O"
+                  autocomplete="off"
+                  required
+                >
+              </div>
+            </div>
+
+            <p
+              id="setup-error"
+              class="setup-error"
+              role="alert"
+              hidden
+            ></p>
+
+            <button
+              class="primary-button"
+              type="submit"
+            >
+              Start New Game
+            </button>
+          </form>
+
+          <div class="action-grid" aria-label="Game actions">
+            <button
+              id="restart-button"
+              class="wide-button"
+              type="button"
+              disabled
+            >
+              Restart Board
+            </button>
+          </div>
+        </section>
+
+        <section
+          class="panel info-panel"
+          aria-labelledby="game-info-title"
+        >
+          <h2 id="game-info-title">Game Info</h2>
+
+          <div class="current-player-row">
+            <span
+              id="turn-symbol"
+              class="mini-piece current-symbol"
+              aria-hidden="true"
+            >
+              —
+            </span>
+
+            <div>
+              <span>Current turn</span>
+              <strong id="turn-name">Not started</strong>
+            </div>
+          </div>
+
+          <dl class="game-meta">
+            <div>
+              <dt>Moves</dt>
+              <dd id="move-count">0 moves</dd>
+            </div>
+
+            <div>
+              <dt>Objective</dt>
+
+              <dd>
+                Complete the selected number of stones horizontally,
+                vertically, or diagonally.
+              </dd>
+            </div>
+
+            <div>
+              <dt>Computer strategy</dt>
+
+              <dd>
+                Win when possible, block immediate threats, then choose
+                another available position.
+              </dd>
+            </div>
+          </dl>
+        </section>
+      </aside>
+
+      <div class="game-column">
+        <section
+          class="panel board-panel"
+          aria-labelledby="board-title"
+        >
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">
+                Interactive browser recreation
+              </p>
+
+              <h2 id="board-title">Gomoku Board</h2>
+            </div>
+
+            <span
+              id="game-status"
+              class="turn-pill"
+              aria-live="polite"
+            >
+              Configure the board
+            </span>
+          </div>
+
+          <div class="status-strip">
+            <span class="status-dot" aria-hidden="true"></span>
+
+            <p>
+              Place one stone per turn and complete the winning line
+              before your opponent.
+            </p>
+          </div>
+
+          <div class="board-stage">
+            <div class="board-scroll">
+              <div
+                id="board"
+                class="gomoku-board empty-board"
+                role="grid"
+                aria-label="Gomoku game board"
+              >
+                <div class="empty-board-message">
+                  <span
+                    class="empty-board-icon"
+                    aria-hidden="true"
+                  >
+                    G
+                  </span>
+
+                  <strong>Ready to play</strong>
+
+                  <p>
+                    Configure the match and select
+                    <b>Start New Game</b>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              id="result-banner"
+              class="result-banner"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="result-title"
+              aria-describedby="result-copy"
+              hidden
+            >
+              <div
+                id="result-mark"
+                class="result-mark"
+                aria-hidden="true"
+              >
+                ✓
+              </div>
+
+              <p class="eyebrow">Match completed</p>
+
+              <h2 id="result-title">Victory!</h2>
+
+              <p id="result-copy">
+                A player completed the winning line.
+              </p>
+
+              <button
+                id="result-restart-button"
+                class="primary-button result-button"
+                type="button"
+              >
+                Play Another Match
+              </button>
+            </div>
+          </div>
+
+          <p class="move-help">
+            Select an empty position to place your stone. The highlighted
+            stones show the completed winning line.
+          </p>
+        </section>
+
+        <section
+          class="panel log-panel"
+          aria-labelledby="log-title"
+        >
+          <div class="panel-heading compact-heading">
+            <div>
+              <p class="eyebrow">Match history</p>
+              <h2 id="log-title">Game Log</h2>
+            </div>
+
+            <button
+              id="clear-log-button"
+              class="text-button"
+              type="button"
+              disabled
+            >
+              Clear Log
+            </button>
+          </div>
+
+          <ol
+            id="activity-log"
+            class="game-log"
+            aria-live="polite"
+          >
+            <li class="empty-log">
+              Game activity will appear here.
+            </li>
+          </ol>
+        </section>
+      </div>
+    </section>
+
+    <section id="about" class="content-section">
+      <p class="eyebrow">About this project</p>
+
+      <h2>
+        Original C++ Gomoku logic, recreated for the browser.
+      </h2>
+
+      <div class="content-grid">
+        <p>
+          This project began as a Windows Console application written in
+          C++. The original coursework supports configurable board
+          dimensions, custom player names and symbols, mouse-based input,
+          turn management, and win detection.
+        </p>
+
+        <p>
+          The browser recreation preserves the original horizontal,
+          vertical, and diagonal win logic while presenting the game through
+          an accessible responsive interface built with HTML, CSS, and
+          Vanilla JavaScript.
+        </p>
+      </div>
+    </section>
+
+    <section id="how-to-play" class="content-section">
+      <p class="eyebrow">How to play</p>
+
+      <h2>
+        Complete the required line before your opponent.
+      </h2>
+
+      <ol class="rules-list">
+        <li>
+          Choose Player vs Computer or Two Players.
+        </li>
+
+        <li>
+          Configure the board rows, columns, and number of stones required
+          to win.
+        </li>
+
+        <li>
+          Enter unique player symbols. The dash character is reserved for
+          empty positions.
+        </li>
+
+        <li>
+          Players alternate turns and place one stone in any empty board
+          position.
+        </li>
+
+        <li>
+          A player wins by completing the required number of stones
+          horizontally, vertically, or diagonally.
+        </li>
+
+        <li>
+          The match is declared a draw only when the board is full and no
+          winning line exists.
+        </li>
+      </ol>
+    </section>
+
+    <section
+      id="repository"
+      class="content-section repository-section"
+    >
+      <div>
+        <p class="eyebrow">Repository</p>
+
+        <h2>
+          Original C++ source and browser recreation in one project.
+        </h2>
+
+        <p>
+          The repository preserves the original coursework file alongside
+          the corrected C++ version, browser implementation, and
+          feature-parity documentation.
+        </p>
+      </div>
+
+      <a
+        id="repository-button"
+        class="repository-button"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        hidden
+      >
+        View GitHub Repository
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <strong>Gomoku — C++ Coursework Project</strong>
+
+    <span>
+      Browser version built with HTML, CSS, and JavaScript
+    </span>
+
+    <span>Faizan Muhammad</span>
+  </footer>
+</body>
+</html>

@@ -43,9 +43,8 @@ The untouched uploaded source is also preserved under `cpp/original/`.
 ```text
 .
 ├── cpp/
-│   ├── BSCS25040_Project02.cpp
-│   └── original/
-│       └── BSCS25040_Project02_original.cpp
+│   ├── Gomoku.cpp
+│   
 ├── docs/
 │   ├── feature-parity.md
 │   └── fixes.md
@@ -69,10 +68,10 @@ Then open `http://localhost:8000`.
 
 The C++ application uses `windows.h`, `conio.h`, Windows console colors, cursor positioning, and mouse input. Compile and run it on Windows using a compatible C++ compiler or Visual Studio.
 
-## Deployment
+## Academic integrity note
 
-The website is static and can be deployed directly to Vercel from the repository root. No build command or framework configuration is required.
+The original C++ file is preserved in the `cpp` folder. The web version is a separate interface recreation that translates the same rules and game state into browser-based interaction.
 
-## Coursework scope
+## Author
 
-This project intentionally keeps the original straightforward computer strategy rather than replacing it with a complex search algorithm. The aim is to preserve the Programming Fundamentals coursework logic while making the result accessible in a browser.
+**Faizan Muhammad**

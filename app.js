@@ -1,12 +1,6 @@
 "use strict";
 
-/*
- * Add the final public GitHub repository URL here after creating it.
- * Example:
- * const REPOSITORY_URL =
- *   "https://github.com/FAIZANMUHAMMAD-311/pf-2025-gomoku-coursework";
- */
-const REPOSITORY_URL = "https://github.com/FAIZANMUHAMMAD-311/pf-2025-gomoku-coursework";
+const REPOSITORY_URL = "https://github.com/thefaizanmuhammad/pf-2025-gomoku-coursework";
 
 function createBoard(rows, cols) {
   return Array.from(
